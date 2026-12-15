@@ -20,6 +20,7 @@ COPY backend/requirements.txt ./requirements.txt
 # CPU wheels keep the image smaller than a CUDA-enabled PyTorch installation.
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchvision \
     && pip install --no-cache-dir -r requirements.txt
+RUN mkdir -p /app/video && python -c "import urllib.request; urllib.request.urlretrieve('https://github.com/nitisalamah27/SysTraffic/releases/download/v1.0/video_uji.mp4', '/app/video/video_uji.mp4')"
 COPY backend/ ./
 COPY --from=frontend-build /frontend/dist ./static
 ENV FRONTEND_DIR=/app/static

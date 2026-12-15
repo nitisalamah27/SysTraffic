@@ -6,7 +6,7 @@ __pycache__
 .git
 .env
 .env.*
-backend/*.pt
+# backend/*.pt
 backend/video/*
 backend/uploads/*
 backend/*.db
